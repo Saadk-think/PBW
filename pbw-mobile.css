@@ -121,7 +121,7 @@
   }
   #nav .brand, .premium nav .brand { flex-shrink:0; }
   .hs .cv { transform:none!important;filter:none!important;box-shadow:0 20px 40px #0003!important; }
-  .hero .book { transform:rotateY(-22deg) rotateX(8deg)!important; }
+  .hero .book { transform:rotateY(-22deg) rotateX(8deg); }
   #bg,#gl,#ld { display:none!important; }
   body.lk { overflow:visible; overflow-x:hidden; }
   .hero .w i,.hero p.lead,.hero .btn {opacity:1;transform:none;animation:none;}
@@ -141,4 +141,144 @@
   .hero .seal { width:clamp(64px,18vw,100px); left:2%; bottom:3%; }
   #nav .mnav a { font-size:20px; }
   body>footer,body>.site-footer { padding-bottom:max(75px,calc(60px + env(safe-area-inset-bottom))); }
+}
+
+/* Cinematic touch experience: keep the responsive layout, restore lightweight
+   transform-based movement. Motion is opt-in via the device's motion setting. */
+@media (max-width:900px) and (prefers-reduced-motion:no-preference) {
+  @keyframes pbw-mobile-ink {
+    from { opacity:.55; transform:translate3d(0,14px,0); }
+    to { opacity:1; transform:translate3d(0,0,0); }
+  }
+  @keyframes pbw-mobile-colour {
+    0%,100% { transform:translate3d(-5%,0,0) scale(1); opacity:.75; }
+    50% { transform:translate3d(7%,5%,0) scale(1.14); opacity:1; }
+  }
+  @keyframes pbw-mobile-book {
+    0%,100% { transform:translateY(1px) rotateY(-26deg) rotateX(8deg); }
+    50% { transform:translateY(-12px) rotateY(-8deg) rotateX(4deg); }
+  }
+  @keyframes pbw-mobile-opening {
+    0%,14%,100% { transform:rotateY(0deg); }
+    40%,70% { transform:rotateY(-132deg); }
+    91% { transform:rotateY(-13deg); }
+  }
+  @keyframes pbw-mobile-card {
+    from { opacity:.68; transform:translate3d(0,16px,0) scale(.985); }
+    to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+  }
+  @keyframes pbw-mobile-float {
+    0%,100% { transform:translate3d(0,0,0); }
+    50% { transform:translate3d(0,-8px,0); }
+  }
+  @keyframes pbw-mobile-sheen {
+    0%,62% { transform:translateX(-125%); opacity:0; }
+    72% { opacity:.65; }
+    95%,100% { transform:translateX(125%); opacity:0; }
+  }
+
+  /* Hero colour and ink reveals are CSS-composited, not WebGL or pointer tracking. */
+  .hero { isolation:isolate; overflow:hidden; }
+  .hero::before {
+    content:""; position:absolute; inset:-10% -15%; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse at 72% 30%,color-mix(in srgb,var(--vio) 25%,transparent),transparent 47%),
+      radial-gradient(ellipse at 19% 65%,color-mix(in srgb,var(--cor) 19%,transparent),transparent 45%),
+      radial-gradient(ellipse at 89% 85%,color-mix(in srgb,var(--lime) 18%,transparent),transparent 40%);
+    animation:pbw-mobile-colour 10s ease-in-out infinite;
+  }
+  .hero .w i {
+    animation:pbw-mobile-ink .75s cubic-bezier(.22,1,.36,1) both;
+    animation-delay:calc(var(--d,0)*55ms); animation-play-state:running!important;
+  }
+  .hero p.lead,.hero .btn {
+    animation:pbw-mobile-ink .8s cubic-bezier(.22,1,.36,1) .25s both;
+    animation-play-state:running!important;
+  }
+  .hero .stage .book {
+    transform:none; animation:pbw-mobile-book 6s ease-in-out infinite;
+  }
+  .hero .stage::before { animation:pulse 5s ease-in-out infinite; }
+
+  /* Let the story unfold in the normal mobile reading flow.
+     The existing cinematic book remains a 3D object and its cover opens. */
+  .cine>.sticky {
+    display:block; position:relative; height:auto; overflow:hidden;
+    background:radial-gradient(ellipse at 50% 22%,color-mix(in srgb,var(--vio) 20%,transparent),transparent 70%);
+  }
+  .cine .sheets:not(#sheets) {
+    position:relative; inset:auto; display:grid; place-items:center;
+    height:clamp(232px,67vw,340px); width:100%; perspective:1050px; overflow:visible;
+  }
+  .cine .cbook {
+    --W:clamp(102px,32vw,158px); opacity:1; will-change:transform;
+    animation:pbw-mobile-book 7.5s ease-in-out infinite;
+  }
+  .cine .cbook .cover {
+    animation:pbw-mobile-opening 8.5s ease-in-out infinite;
+    backface-visibility:visible; -webkit-backface-visibility:visible;
+  }
+  .cine .cbook .cover > * {
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  }
+  .cine .cbook .cover::after {
+    content:""; position:absolute; inset:0; border-radius:4px 8px 8px 4px;
+    background:linear-gradient(90deg,#c9bda8,#fff8e9 9%,#fff8e9);
+    box-shadow:inset 0 0 0 1px #bcae9660;
+    transform:translateZ(-1px) rotateY(180deg);
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  }
+  .cine .cbook .inner { box-shadow:0 10px 32px #21193638; }
+  .cine .cap { padding-top:4px; }
+  .cine .chap {
+    background:linear-gradient(145deg,color-mix(in srgb,var(--vio) 12%,var(--card)),var(--card) 72%);
+    border-color:color-mix(in srgb,var(--vio) 23%,var(--line));
+    box-shadow:0 12px 30px color-mix(in srgb,var(--vio) 7%,transparent);
+  }
+  .cine .chap.pbw-motion-in h2,.cine .chap.pbw-motion-in p,
+  .hs .cv.pbw-motion-in strong,.hs .cv.pbw-motion-in .cvart,
+  .rv.in { animation:pbw-mobile-card .8s cubic-bezier(.22,1,.36,1) both; }
+  .cine .chap.pbw-motion-in p { animation-delay:.13s; }
+
+  /* Service heroes retain their colour, imagery, and atmosphere on touch. */
+  .premium .service-hero h1,.premium .service-hero p {
+    animation:pbw-mobile-ink .85s cubic-bezier(.22,1,.36,1) both;
+  }
+  .premium .service-hero p { animation-delay:.14s; }
+  .premium .visual-main { animation:pbw-mobile-float 6s ease-in-out infinite; }
+  @keyframes pbw-mobile-photo {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.055); }
+  }
+  .premium .ed5-hero .ed5-hero-image { animation:pbw-mobile-photo 9s ease-in-out infinite; }
+  .premium .visual::before {
+    animation:pbw-mobile-colour 9s ease-in-out infinite;
+  }
+  .premium .visual::after { animation:pbw-mobile-colour 11s ease-in-out infinite reverse; }
+  .premium .sample-art { isolation:isolate; }
+  .premium .sample-art::after {
+    content:""; pointer-events:none; position:absolute; inset:0; z-index:3;
+    background:linear-gradient(112deg,transparent 35%,#ffffff30 50%,transparent 66%);
+    animation:pbw-mobile-sheen 8s ease-in-out infinite;
+  }
+  .premium .sample-card:nth-child(3n+2) .sample-art::after { animation-delay:-2s; }
+  .premium .sample-card:nth-child(3n+3) .sample-art::after { animation-delay:-4s; }
+  .premium .package-card:active,.premium .feature-card:active,.premium .sample-card:active,
+  .pc:active,.card:active {
+    border-color:var(--vio); box-shadow:0 10px 28px color-mix(in srgb,var(--vio) 24%,transparent);
+    transform:translateY(-3px) scale(.99);
+  }
+  /* Modern mobile browsers: progressive viewport animation; older browsers
+     keep visible cards, animated hero, and touch interaction. */
+  @supports (animation-timeline:view()) {
+    .premium .feature-card,.premium .package-card,.premium .step-card,.premium .sample-card {
+      animation:pbw-mobile-card linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 92%;
+    }
+    .cine .chap:not(.pbw-motion-in) h2 {
+      animation:pbw-mobile-card linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 92%;
+    }
+  }
 }
