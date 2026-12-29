@@ -1,0 +1,86 @@
+/* Homepage preview of the existing Book Cover Design concept collection.
+   The illustration sprite, book faces, titles and 3D page edges are the same
+   portfolio concepts. Keep all other homepage styles and animation intact. */
+.hs .track>.pbw-showcase-item{flex:0 0 clamp(250px,27vw,320px);min-width:0}
+.hs .cv.pbw-featured-cover{
+  width:100%;aspect-ratio:3/4;padding:25px 22px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;
+  border-radius:20px;perspective:700px;overflow:visible;
+  background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--tone) 48%,transparent),transparent 76%),linear-gradient(145deg,#ffffff14,#ffffff04);
+  border:1px solid #ffffff22;box-shadow:0 28px 60px #09051d75;
+}
+.hs .pbw-featured-cover .cover-book{
+  width:84%;max-width:192px;aspect-ratio:2/3;position:relative;
+  transform-style:preserve-3d;transform:rotateY(-21deg) rotateZ(-5deg);
+  transition:transform .5s ease;filter:drop-shadow(13px 15px 9px #0e0b224a)
+}
+.hs .pbw-featured-cover:hover .cover-book,.hs .pbw-featured-cover:active .cover-book{
+  transform:rotateY(-6deg) rotateZ(0deg) translateY(-7px)
+}
+.hs .pbw-featured-cover .cover-book::before{
+  content:"";position:absolute;top:3px;bottom:2px;left:100%;width:14px;
+  background:repeating-linear-gradient(0deg,#f9f4e7 0 2px,#d7d0bc 2px 3px,#eee5d6 3px 4px);
+  transform-origin:left center;transform:rotateY(66deg);border-radius:0 2px 2px 0
+}
+.hs .pbw-featured-cover .cover-book::after{
+  content:"";position:absolute;top:100%;left:0;right:0;height:13px;
+  background:repeating-linear-gradient(90deg,#f4e8d0 0 2px,#d5c9b8 2px 3px);
+  transform-origin:top;transform:rotateX(-72deg)
+}
+.hs .pbw-featured-cover .cover-front{
+  position:absolute;inset:0;border-radius:1px 5px 5px 1px;overflow:hidden;
+  background-color:var(--tone);
+  background-image:linear-gradient(180deg,#0b071d26 0%,#100a2030 43%,#110f29a6 79%,#0a0a18d6 100%),url('/v3-assets/covers/covers-art.webp');
+  background-repeat:no-repeat;background-size:100% 100%,400% 400%;background-position:0 0,var(--pos);
+  box-shadow:inset 4px 0 5px #00000052,inset -1px 0 2px #ffffff42;
+  display:flex;flex-direction:column;justify-content:space-between;padding:11% 8% 10%;
+  color:var(--title-color);text-align:center;isolation:isolate
+}
+.hs .pbw-featured-cover .cover-author{
+  font:700 clamp(7px,.65vw,10px)/1.15 var(--sans,system-ui);
+  letter-spacing:.15em;text-shadow:0 1px 3px #000;white-space:normal
+}
+.hs .pbw-featured-cover .cover-title{
+  font:700 clamp(15px,1.75vw,27px)/.98 Georgia,serif;
+  text-shadow:0 2px 8px #000,0 1px 2px #000;letter-spacing:-.045em;overflow-wrap:normal
+}
+.hs .pbw-featured-cover .cover-front.modern .cover-title,
+.hs .pbw-featured-cover .cover-front.space .cover-title,
+.hs .pbw-featured-cover .cover-front.Bebas .cover-title{
+  font-family:Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;font-weight:900
+}
+.hs .pbw-featured-cover .cover-front.romance .cover-title{font-style:italic}
+.hs .pbw-featured-cover .cover-front.horror .cover-title{letter-spacing:.02em;text-transform:uppercase;font-size:clamp(12px,1.4vw,20px)}
+.hs .pbw-featured-cover .cover-front.child .cover-title{font-family:Georgia,serif;font-style:italic;font-weight:700;letter-spacing:0}
+.hs .pbw-featured-cover .cover-series{
+  font:700 6px/1.3 var(--sans,system-ui);letter-spacing:.14em;text-shadow:0 1px 3px #000
+}
+.hs .pbw-showcase-item .cvl{margin-top:15px;font-size:11px;letter-spacing:.10em;line-height:1.35}
+.hs .pbw-showcase-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:22px;color:var(--lime);
+  font:700 14px/1.3 var(--sans,system-ui);text-decoration:underline;text-underline-offset:4px
+}
+.hs .pbw-showcase-link:focus-visible{outline:2px solid var(--lime);outline-offset:6px}
+@media(max-width:900px){
+  .hs .track{align-items:start}
+  .hs .track>.pbw-showcase-spacer{display:none}
+  .hs .cv.pbw-featured-cover{padding:15px 10px;aspect-ratio:3/4;border-radius:16px;box-shadow:0 16px 35px #09051d50!important}
+  .hs .pbw-featured-cover .cover-book{width:88%;max-width:176px}
+  .hs .pbw-featured-cover .cover-title{font-size:clamp(12px,3.6vw,19px)}
+  .hs .pbw-featured-cover .cover-author{font-size:clamp(6px,1.8vw,8px)}
+  .hs .pbw-featured-cover .cover-series{font-size:5px;letter-spacing:.08em}
+  .hs .pbw-featured-cover .cover-book::before{width:10px}
+  .hs .pbw-featured-cover .cover-book::after{height:9px}
+  .hs .pbw-showcase-item .cvl{font-size:10px;letter-spacing:.055em;margin-top:12px}
+}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+  @keyframes pbw-showcase-turn{
+    0% {transform:translateY(6px) rotateY(-30deg) rotateZ(-6deg)}
+    60% {transform:translateY(-6px) rotateY(-10deg) rotateZ(-2deg)}
+    100% {transform:translateY(0) rotateY(-21deg) rotateZ(-5deg)}
+  }
+  .hs .pbw-featured-cover.pbw-motion-in .cover-book{animation:pbw-showcase-turn .9s cubic-bezier(.22,1,.36,1) both}
+  .hs .pbw-featured-cover.pbw-motion-in .cover-title{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hs .pbw-featured-cover .cover-book{transition:none!important;animation:none!important}
+}
